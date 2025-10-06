@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Nina: Hoja de Ruta de Influencer a DJ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Palette: Energetic & Playful (FF6B6B, FFD166, 06D6A0, 118AB2, 073B4C) -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: #073B4C;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border: 4px solid #FFD166; /* Marco definido en amarillo */
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1;
+            color: #FFD166;
+        }
+        .stat-label {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .timeline-dot {
+            flex-shrink: 0;
+            width: 2rem;
+            height: 2rem;
+            background-color: #118AB2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            z-index: 10;
+            border: 4px solid #f0f4f8;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 1rem;
+            top: 2rem;
+            bottom: -2rem;
+            width: 2px;
+            background-color: #118AB2;
+            transform: translateX(-50%);
+        }
+        .timeline-content {
+            margin-left: 1.5rem;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .flow-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: #FF6B6B;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .flow-text {
+            margin-left: 1rem;
+            font-weight: 500;
+        }
+        .flow-arrow {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #FF6B6B;
+            margin: -0.5rem 0;
+            height: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-[#073B4C] text-gray-800">
+    <!-- Neither Mermaid JS nor SVG were used anywhere in the output. -->
+    <!-- Strategic Plan Summary: The infographic narrates the transition of an influencer (Nina) into a monetized DJ/artist over 6 weeks. It covers market analysis (genre trends, audience), a three-phase action plan (Discovery, Development, Launch), Spotify monetization requirements, and financial projections. Visualizations include a Bar Chart for trend scores, a Donut Chart for audience share, a Line/Area Chart for financial projections, and structured HTML/CSS for the timeline and flow chart. -->
+    <!-- Visualization Choices: 1. Emerging Trend Score -> Goal: Compare -> Chosen Visualization: Bar Chart (Chart.js/Canvas). Justification: Effective for comparing scores across multiple genres. 2. Audience Share -> Goal: Compare/Inform -> Chosen Visualization: Donut Chart (Chart.js/Canvas). Justification: Excellent for showing composition breakdown of the target audience. 3. 6-Week Action Plan -> Goal: Organize -> Chosen Visualization: Timeline (Structured HTML/CSS/Tailwind). Justification: Best for showing sequential, distinct events. 4. Spotify Monetization Pathway -> Goal: Organize -> Chosen Visualization: Flow Chart (Structured HTML/CSS/Tailwind). Justification: Clear display of sequential steps/process flow. 5. Financial Projection -> Goal: Change -> Chosen Visualization: Line/Area Chart (Chart.js/Canvas). Justification: Ideal for showing trends and volume (revenue/listeners) over time. -->
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white">Proyecto Nina: Hoja de Ruta de Influencer a DJ</h1>
+            <p class="text-lg md:text-xl text-[#FFD166] mt-2">Plan Estratégico de 6 Semanas para la Transición a Artista Monetizado</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-3 bg-white/10 rounded-lg shadow-lg p-6 mb-6 text-white">
+                <h2 class="text-2xl font-bold text-[#FFD166] mb-3 text-center">El Panorama Estratégico y los Retos</h2>
+                <p class="text-center max-w-4xl mx-auto text-sm md:text-base">La transición aprovecha una audiencia existente (Fortaleza) pero debe ser **auténtica** para evitar el rechazo (Riesgo). El crecimiento global del consumo de música electrónica en Latam es una Oportunidad, pero la saturación del mercado requiere un sonido único y una promoción constante (Desafío). El camino óptimo es mostrar este giro como un **nuevo hobby que se convierte en pasión**, manteniendo la voz de influencer.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">Tendencias Musicales Emergentes: LATAM</h3>
+                <p class="text-center text-sm mb-4">El **Latin Tech House** y los géneros que fusionan electrónica con ritmos latinos muestran el mayor crecimiento y compromiso del público. Esto facilita la tracción y la producción rápida con herramientas de IA como Suno.</p>
+                <div class="chart-container">
+                    <canvas id="genreChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">Demografía del Público Receptivo</h3>
+                <p class="text-center text-sm mb-4">El público principal que mejor recibe este tipo de transiciones son nativos digitales que valoran la autenticidad. Se adaptarán mejor a la narrativa de "influencer que encuentra un nuevo hobby apasionante".</p>
+                <div class="chart-container">
+                    <canvas id="audienceChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center items-center">
+                <h3 class="text-xl font-bold mb-4 text-center">Género Enfocado Recomendado</h3>
+                <div class="text-center">
+                    <p class="text-5xl font-black text-[#118AB2]">LATIN TECH HOUSE</p>
+                    <p class="mt-4 text-sm md:text-base text-gray-700">Punto estratégico óptimo. Es tendencia, conecta con el mercado latinoamericano, y su estructura rítmica es ideal para la síntesis musical asistida por IA (Suno/IAModificar). Permite lanzamientos rápidos y de alta calidad.</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#073B4C]">Plan de Acción de 6 Semanas (Hitos Orgánicos)</h2>
+                <div class="relative">
+                    <div class="timeline-item">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-dot">1-2</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-lg text-[#118AB2]">Fase 1: Descubrimiento y Siembra (Hobby)</h4>
+                            <p class="text-gray-600"><strong>Meta:</strong> Introducir el nuevo pasatiempo de forma natural. Crear curiosidad y buscar consejos de la comunidad.</p>
+                            <ul class="list-disc list-inside mt-2 text-gray-600 text-sm">
+                                <li><strong>Contenido:</strong> Historias de Instagram mostrando un nuevo controlador DJ. TikToks de "primeros intentos de mezcla" (humor, relatabilidad).</li>
+                                <li><strong>Hito Clave:</strong> Un *livestream* de 15 minutos "aprendiendo a ser DJ". Anunciar el objetivo personal de crear una mezcla completa en un mes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-dot">3-4</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-lg text-[#118AB2]">Fase 2: Pasión y Desarrollo (Proceso)</h4>
+                            <p class="text-gray-600"><strong>Meta:</strong> Mostrar la creciente pasión y el progreso en la habilidad, incluyendo la creación asistida por IA.</p>
+                             <ul class="list-disc list-inside mt-2 text-gray-600 text-sm">
+                                <li><strong>Contenido:</strong> Vlogs del "día a día" mostrando práctica musical y el proceso de creación de ritmos usando Suno. Postear un clip de mezcla de 1 minuto con una pista de Tech House.</li>
+                                <li><strong>Hito Clave:</strong> Lanzar un *DJ set* de 30 minutos en YouTube/SoundCloud. Anunciar el inicio de la producción de su primer sencillo original.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                         <div class="timeline-line hidden"></div>
+                        <div class="timeline-dot">5-6</div>
+                        <div class="timeline-content">
+                            <h4 class="font-bold text-lg text-[#118AB2]">Fase 3: Lanzamiento y Monetización (Artista)</h4>
+                            <p class="text-gray-600"><strong>Meta:</strong> Consolidar la transición de *hobbyist* a artista monetizado y activar las vías de ingresos.</p>
+                             <ul class="list-disc list-inside mt-2 text-gray-600 text-sm">
+                                <li><strong>Contenido:</strong> Clips de adelanto del tema original. Cuenta regresiva para el lanzamiento de Spotify. Guía de "cómo creé mi música con IA".</li>
+                                <li><strong>Hito Clave:</strong> Lanzamiento oficial del primer sencillo en Spotify (vía distribuidor). Hacer un *livestream* de "fiesta de lanzamiento" promocionando el enlace directo a Spotify.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">Ruta de Monetización en Spotify: Requisitos y Barreras</h3>
+                <p class="text-center text-sm mb-6">La monetización requiere un distribuidor digital (DistroKid, TuneCore, etc.) para subir la música. La calidad de audio y el cumplimiento de metadatos son las barreras principales de entrada. La clave es la promoción continua.</p>
+                <div>
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <div class="flow-text">Crear Música y Arte de Álbum de Alta Calidad (Formato WAV/FLAC)</div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <div class="flow-text">Elegir un Distribuidor (Barrera de Entrada: Pago de Tarifa Anual)</div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <div class="flow-text">Subir Pistas, Metadatos y Configurar la Fecha de Lanzamiento</div>
+                    </div>
+                     <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <div class="flow-number">4</div>
+                        <div class="flow-text">Promover Enlaces de Pre-Guardado y Generar Tráfico de Streams</div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                     <div class="flow-step">
+                        <div class="flow-number">5</div>
+                        <div class="flow-text">Acumular Regalías y Alcanzar el Mínimo de Pago del Distribuidor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-rows-2 gap-8">
+                <div class="stat-card">
+                    <div class="stat-number">2-3</div>
+                    <div class="stat-label">Meses para el Primer Pago (Est.)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$50+</div>
+                    <div class="stat-label">Mínimo de Pago del Distribuidor (Est.)</div>
+                </div>
+            </div>
+
+             <div class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">Proyección Hipotética de Crecimiento y Ganancias (Primer Año)</h3>
+                <p class="text-center text-sm mb-4">La proyección conservadora asume un lanzamiento por trimestre. Las ganancias iniciales son bajas, pero se escalan rápidamente a medida que el contenido de influencer impulsa las reproducciones. La consistencia es clave.</p>
+                <div class="chart-container h-[350px] md:h-[400px]">
+                    <canvas id="projectionChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function wrapLabels(label) {
+            if (typeof label === 'string' && label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        }
+
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        window.onload = function() {
+            const energeticPlayfulPalette = {
+                coral: '#FF6B6B',
+                yellow: '#FFD166',
+                green: '#06D6A0',
+                blue: '#118AB2',
+                navy: '#073B4C'
+            };
+
+            const genreCtx = document.getElementById('genreChart').getContext('2d');
+            new Chart(genreCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Latin Tech House', 'Fusión Reggaetón', 'Techno Melódico', 'Electrónica Indie', 'Lo-fi Beats'].map(wrapLabels),
+                    datasets: [{
+                        label: 'Puntuación de Tendencia Emergente',
+                        data: [92, 85, 78, 65, 60],
+                        backgroundColor: [energeticPlayfulPalette.green, energeticPlayfulPalette.yellow, energeticPlayfulPalette.blue, energeticPlayfulPalette.coral, '#cccccc'],
+                        borderColor: 'rgba(255, 255, 255, 0)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                           grid: { display: false },
+                           ticks: { color: energeticPlayfulPalette.navy }
+                        },
+                        y: {
+                           grid: { display: false },
+                           ticks: { color: energeticPlayfulPalette.navy }
+                        }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            const audienceCtx = document.getElementById('audienceChart').getContext('2d');
+            new Chart(audienceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Generación Z (18-24)', 'Millennials (25-34)', 'Otros Nichos'],
+                    datasets: [{
+                        label: 'Cuota de Audiencia',
+                        data: [55, 35, 10],
+                        backgroundColor: [energeticPlayfulPalette.blue, energeticPlayfulPalette.green, energeticPlayfulPalette.yellow],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                     plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: energeticPlayfulPalette.navy
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const projectionCtx = document.getElementById('projectionChart').getContext('2d');
+            new Chart(projectionCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Lanzamiento', 'Mes 3', 'Mes 6', 'Mes 9', 'Mes 12'],
+                    datasets: [{
+                        label: 'Ingresos Mensuales por Streaming (USD)',
+                        data: [20, 75, 250, 600, 1200],
+                        backgroundColor: 'rgba(6, 214, 160, 0.2)',
+                        borderColor: energeticPlayfulPalette.green,
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Oyentes Mensuales en Spotify',
+                        data: [5000, 15000, 40000, 90000, 200000],
+                        backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                        borderColor: energeticPlayfulPalette.blue,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                     ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                       x: {
+                           grid: { display: false },
+                           ticks: { color: energeticPlayfulPalette.navy }
+                        },
+                       y: {
+                           grid: { color: '#e0e0e0' },
+                           ticks: { color: energeticPlayfulPalette.navy }
+                        }
+                    },
+                     plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            position: 'top',
+                             labels: {
+                                color: energeticPlayfulPalette.navy
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
